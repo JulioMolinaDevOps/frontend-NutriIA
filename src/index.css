@@ -1,0 +1,142 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: rgb(var(--crema));
+    color: rgb(var(--tinta));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-screen bg-crema font-sans text-cuerpo text-tinta;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgb(var(--lima));
+    color: rgb(var(--sobre-lima));
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--foco));
+    outline-offset: 2px;
+  }
+
+  [data-superficie='bosque'] :focus-visible {
+    outline-color: rgb(var(--foco-invertido));
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: rgb(var(--tinta-3));
+    opacity: 1;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--linea-fuerte) / 0.5) transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .etiqueta {
+    @apply text-etiqueta font-semibold uppercase;
+  }
+
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+
+  .sello {
+    clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
+  }
+
+  .markdown-ia > * + * {
+    margin-top: 0.6em;
+  }
+
+  .markdown-ia h1,
+  .markdown-ia h2,
+  .markdown-ia h3 {
+    @apply font-display text-titulo-3 font-semibold;
+  }
+
+  .markdown-ia ul {
+    @apply list-disc pl-5;
+  }
+
+  .markdown-ia ol {
+    @apply list-decimal pl-5;
+  }
+
+  .markdown-ia li + li {
+    margin-top: 0.25em;
+  }
+
+  .markdown-ia strong {
+    @apply font-semibold;
+  }
+
+  .markdown-ia a {
+    @apply font-semibold text-marca underline underline-offset-2;
+  }
+
+  .markdown-ia table {
+    @apply w-full border-collapse text-cuerpo-sm;
+  }
+
+  .markdown-ia th,
+  .markdown-ia td {
+    @apply border-b border-linea px-2 py-1 text-left;
+  }
+
+  .markdown-ia blockquote {
+    @apply border-l-2 border-linea-fuerte pl-3 text-tinta-2;
+  }
+
+  .markdown-ia code {
+    @apply rounded bg-pozo px-1 font-mono text-cifra-sm;
+  }
+}
